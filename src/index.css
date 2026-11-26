@@ -22,6 +22,7 @@
 }
 
 :root {
+  --header-h: clamp(70px, 12vh, 110px);
   --ink: oklch(0.13 0 0);
   --ink-foreground: oklch(0.97 0 0);
   --background: oklch(1 0 0);
@@ -85,6 +86,52 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.fullscreen-menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0;
+  gap: clamp(4px, 1.5vh, 20px);
+  gap: clamp(4px, 1.5dvh, 20px);
+}
+
+.fullscreen-menu-link {
+  font-size: min(clamp(28px, 6vw, 88px), 9vh);
+  font-size: min(clamp(28px, 6vw, 88px), 9dvh);
+  line-height: 1.05;
+  max-width: 90vw;
+  word-break: normal;
+}
+
+@media (max-height: 700px) {
+  .fullscreen-menu-nav {
+    gap: clamp(2px, 1vh, 10px);
+    gap: clamp(2px, 1dvh, 10px);
+  }
+
+  .fullscreen-menu-link {
+    font-size: min(6vw, 8vh);
+    font-size: min(6vw, 8dvh);
+  }
+}
+
+@media (max-width: 1024px) {
+  .fullscreen-menu-link {
+    font-size: min(8vw, 8.5vh);
+    font-size: min(8vw, 8.5dvh);
+  }
+}
+
+@media (max-width: 600px) {
+  .fullscreen-menu-link {
+    font-size: min(11vw, 8vh);
+    font-size: min(11vw, 8dvh);
+  }
 }
 
 /* Subtle architectural range slider strictly monochrome */

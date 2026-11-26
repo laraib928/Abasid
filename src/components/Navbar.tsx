@@ -167,7 +167,10 @@ export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 h-16 sm:h-24 lg:h-[92px] grid grid-cols-3 items-center">
+        <div
+          style={{ height: 'var(--header-h)' }}
+          className="max-w-[1400px] mx-auto px-6 lg:px-12 grid grid-cols-3 items-center"
+        >
           {/* Left: "Menu" button with 2-line burger icon that morphs into an X when open */}
           <div className="justify-self-start flex items-center">
             <button
@@ -248,14 +251,20 @@ export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
               },
             }}
             transition={{ duration: 0.45, ease: 'easeInOut' }}
-            className="fixed inset-0 z-40 bg-[#0d0c0c] flex flex-col justify-center items-center px-6 overflow-y-auto"
+            style={{
+              height: '100dvh',
+              paddingTop: 'calc(var(--header-h) + 16px)',
+              paddingBottom: '16px',
+              boxSizing: 'border-box',
+            }}
+            className="fixed inset-0 z-[900] bg-[#0d0c0c] flex flex-col items-center px-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-label="Main navigation menu"
           >
-            <nav className="flex flex-col items-center justify-center space-y-1 sm:space-y-2 max-w-4xl w-full my-auto py-24">
+            <nav className="fullscreen-menu-nav">
               {MENU_ITEMS.map((item, index) => (
-                <div key={item.id} className="overflow-hidden py-0.5 sm:py-1 text-center w-full">
+                <div key={item.id} className="overflow-hidden text-center w-full max-w-full">
                   <motion.button
                     ref={index === 0 ? firstLinkRef : undefined}
                     type="button"
@@ -265,10 +274,8 @@ export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
                     animate="animate"
                     exit="exit"
                     onClick={() => handleLinkClick(item)}
-                    className="font-serif font-light text-[#8c8985] hover:text-white hover:italic transition-colors duration-200 cursor-pointer text-center block mx-auto focus-visible:outline-none focus-visible:text-white tracking-[-0.01em]"
+                    className="fullscreen-menu-link font-serif font-light text-[#8c8985] hover:text-white hover:italic transition-colors duration-200 cursor-pointer text-center block mx-auto focus-visible:outline-none focus-visible:text-white tracking-[-0.01em]"
                     style={{
-                      fontSize: 'clamp(40px, 7vw, 92px)',
-                      lineHeight: 1.15,
                       fontWeight: 300,
                     }}
                   >
