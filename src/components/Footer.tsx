@@ -31,7 +31,7 @@ export function Footer({
                   src={ASSETS.brandLogo}
                   alt="Abbasid Property"
                   referrerPolicy="no-referrer"
-                  className="h-20 sm:h-24 w-auto object-contain invert mix-blend-screen -ml-3 select-none"
+                  className="h-20 sm:h-24 w-auto object-contain bg-transparent border-0 shadow-none -ml-2 select-none"
                 />
               </button>
               <p className="text-xs text-neutral-400 tracking-[0.14em] mt-1">

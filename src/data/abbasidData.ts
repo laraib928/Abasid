@@ -7,8 +7,7 @@ export type PageId =
   | 'about';
 
 export const ASSETS = {
-  brandLogo:
-    '/assets/aistudio/Gemini_Generated_Image_86v9tt86v9tt86v9_7d172dc3.jfif',
+  brandLogo: '/assets/abbasid-logo-transparent.png',
   heroVideo:
     '/assets/aistudio/WhatsApp_Video_2026-11-22_at_5.12.32_PM_fee15526.mp4',
   heroArchitectural:

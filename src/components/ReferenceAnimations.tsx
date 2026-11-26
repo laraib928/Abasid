@@ -767,7 +767,7 @@ export function ClosingArcCTA({ onEnquire }: ClosingArcCTAProps) {
     <section
       id="section-contact"
       ref={sectionRef}
-      className="relative py-32 lg:py-44 bg-[#0A0A0A] text-white overflow-hidden border-t border-neutral-800"
+      className="relative py-16 lg:py-[88px] bg-[#0A0A0A] text-white overflow-hidden border-t border-neutral-800"
     >
       {/* Concentric Architectural Horizon Arcs (Reference Video 00:27) */}
       <motion.div

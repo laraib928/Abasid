@@ -25,8 +25,31 @@ const MENU_ITEMS: MenuItem[] = [
 
 export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
   const firstLinkRef = useRef<HTMLButtonElement>(null);
   const prefersReduced = useReducedMotion();
+
+  // Show navbar only at the top of the page (scrollY = 0) or when menu is open
+  useEffect(() => {
+    let ticking = false;
+
+    const updateNav = () => {
+      setNavVisible(menuOpen || window.scrollY <= 0);
+      ticking = false;
+    };
+
+    updateNav();
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateNav);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [menuOpen]);
 
   // Close on Escape key
   useEffect(() => {
@@ -115,11 +138,36 @@ export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
     }),
   };
 
+  const isShown = navVisible || menuOpen;
+
   return (
     <>
-      {/* NAVBAR: Fixed at top, floating over hero, transparent with soft dark gradient behind */}
-      <header className="no-print fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-[#0a0a0a]/90 via-[#0a0a0a]/45 to-transparent transition-colors duration-300">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 h-20 sm:h-24 grid grid-cols-3 items-center">
+      {/* NAVBAR: Fixed at top, shown only at scrollY = 0 or when menu is open */}
+      <header
+        style={{
+          transform: isShown ? 'translateY(0)' : 'translateY(-150%)',
+          opacity: isShown ? 1 : 0,
+          visibility: isShown ? 'visible' : 'hidden',
+          pointerEvents: isShown ? 'auto' : 'none',
+          height: isShown ? 'auto' : 0,
+          overflow: isShown ? 'visible' : 'hidden',
+          border: 'none',
+          boxShadow: 'none',
+          outline: 'none',
+          background: isShown ? undefined : 'transparent',
+          transition: prefersReduced
+            ? 'none'
+            : isShown
+              ? 'transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0s'
+              : 'transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s, height 0s linear 0.3s',
+        }}
+        className={`no-print fixed top-0 left-0 right-0 w-full z-[1000] border-0 shadow-none outline-none ${
+          isShown
+            ? 'bg-gradient-to-b from-[#0a0a0a]/90 via-[#0a0a0a]/45 to-transparent'
+            : 'bg-transparent'
+        }`}
+      >
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 h-16 sm:h-24 lg:h-[92px] grid grid-cols-3 items-center">
           {/* Left: "Menu" button with 2-line burger icon that morphs into an X when open */}
           <div className="justify-self-start flex items-center">
             <button
@@ -148,7 +196,7 @@ export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
           </div>
 
           {/* Center: Abbasid logo */}
-          <div className="justify-self-center flex items-center justify-center">
+          <div className="justify-self-center flex items-center justify-center bg-transparent border-0 shadow-none">
             <button
               type="button"
               onClick={() => {
@@ -156,14 +204,14 @@ export function Navbar({ activePage, onNavigate, onOpenEnquiry }: NavbarProps) {
                 onNavigate('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center justify-center cursor-pointer focus-visible:outline-white"
+              className="flex items-center justify-center bg-transparent border-0 shadow-none cursor-pointer focus-visible:outline-white"
               aria-label="Abbasid Property Home"
             >
               <img
                 src={ASSETS.brandLogo}
                 alt="Abbasid Property"
                 referrerPolicy="no-referrer"
-                className="h-12 sm:h-14 md:h-16 w-auto object-contain select-none invert mix-blend-screen"
+                className="h-[50px] sm:h-[68px] lg:h-[75px] w-auto object-contain bg-transparent border-0 shadow-none select-none"
               />
             </button>
           </div>

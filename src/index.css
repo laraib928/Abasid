@@ -54,10 +54,16 @@
 }
 
 @layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0a;
+  }
+
   html {
     font-family: var(--font-sans);
     color: #0a0a0a;
-    background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

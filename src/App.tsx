@@ -3,10 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { ASSETS, type InvestmentListing, type PageId } from './data/abbasidData';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import {
-  PageTransitionStage,
-  ReadingProgressBar,
-} from './components/ArchitecturalMotion';
+import { PageTransitionStage } from './components/ArchitecturalMotion';
 import {
   ArchivalLightbox,
   ClientPortalModal,
@@ -108,8 +105,6 @@ export default function App() {
           onNavigate={handleNavigate}
           onOpenEnquiry={handleOpenEnquiry}
         />
-
-        {!printAllMode && <ReadingProgressBar />}
 
         <main className="flex-1">
           {printAllMode ? (
